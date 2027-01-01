@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
@@ -36,20 +36,59 @@ function runner() {
   return ["npx", "--yes"];
 }
 
-function shadcn(...args) {
+async function shadcn(...args) {
   const [command, ...first] = runner();
   // npx hands its own --package down to us. Left in, the npx below would use
   // it too and never fetch shadcn.
   const { npm_config_package: _, ...env } = process.env;
-  const { status, error } = spawnSync(command, [...first, "shadcn@latest", ...args], {
-    stdio: "inherit",
+  // With --yes, or when a script or an AI runs this, nobody can answer. Files
+  // that were changed stay as they are, unless --overwrite says otherwise.
+  const alone = args.includes("--yes") || !process.stdin.isTTY;
+  const child = spawn(command, [...first, "shadcn@latest", ...args], {
+    stdio: alone ? ["pipe", "pipe", "inherit"] : "inherit",
     env,
     // Windows can't start npx without a shell. Everything in args is either
     // written in this file or checked against the list of components.
     shell: process.platform === "win32",
   });
-  if (error) throw new Problem(`Couldn't start ${command}: ${error.message}`);
+  let all = "";
+  let asked = false;
+  if (alone) {
+    let text = "";
+    let timer;
+    const hangUp = () => child.stdin.end();
+    child.stdin.on("error", () => {});
+    child.stdout.setEncoding("utf8").on("data", (chunk) => {
+      process.stdout.write(chunk);
+      text += chunk;
+      all += chunk;
+      let question;
+      while ((question = text.match(/already exists[^(]*\(y\/N\)/))) {
+        text = text.slice(question.index + question[0].length);
+        asked = true;
+        child.stdin.write("n\n");
+        // Once asked, shadcn listens for answers until we hang up. The list of
+        // files means it's done asking, and the timer is there in case that changes.
+        clearTimeout(timer);
+        timer = setTimeout(hangUp, 10_000);
+      }
+      if (asked && /^ {2}- \S/m.test(text)) {
+        clearTimeout(timer);
+        hangUp();
+      }
+    });
+  }
+  const status = await new Promise((resolve, reject) => {
+    child.on("close", resolve);
+    child.on("error", (error) =>
+      reject(new Problem(`Couldn't start ${command}: ${error.message}`)),
+    );
+  });
   if (status !== 0) throw new Problem("shadcn stopped before it was done. See the message above.");
+  // A question can be drawn more than once, so each name counts once.
+  const kept = new Set(Array.from(all.matchAll(/The file (\S+) already exists/g), ([, file]) => file));
+  if (kept.size)
+    console.log(`\nKept your own version of ${[...kept].join(", ")}. To replace: --overwrite`);
 }
 
 function addSkill(isGlobal) {
@@ -66,7 +105,7 @@ function needProject() {
     throw new Problem("There's no package.json here. Run this inside your React project.");
 }
 
-function main(argv) {
+async function main(argv) {
   const known = { "-y": "--yes", "-o": "--overwrite" };
   const all = argv.map((arg) => known[arg] ?? arg);
   const flags = all.filter((arg) => arg.startsWith("-"));
@@ -95,8 +134,8 @@ function main(argv) {
       needProject();
       const yes = flags.filter((flag) => flag === "--yes");
       if (!existsSync("components.json"))
-        shadcn("init", ...(yes.length ? ["--yes", "--base", "radix", "--preset", "nova"] : []));
-      shadcn("add", ...flags, `${REPO}/theme`);
+        await shadcn("init", ...(yes.length ? ["--yes", "--base", "radix", "--preset", "nova"] : []));
+      await shadcn("add", ...flags, `${REPO}/theme`);
       addSkill(false);
       console.log("\nReady. Add something: npx heist-ui add button");
       return;
@@ -119,7 +158,7 @@ function main(argv) {
 }
 
 try {
-  main(process.argv.slice(2));
+  await main(process.argv.slice(2));
 } catch (error) {
   if (!(error instanceof Problem)) throw error;
   console.error(error.message);

@@ -43,6 +43,17 @@ test("adds components from the repository", () => {
   ]);
 });
 
+test("keeps files that were changed when nobody can answer", () => {
+  project("package.json", "components.json");
+  const question = (file) =>
+    `printf '\\033[1mThe file ${file} already exists. Would you like to overwrite?\\033[22m (y/N)'; read a; echo "$a" >> "${cwd}/calls"`;
+  writeFileSync(join(cwd, "npx"), `#!/bin/sh\n${question("button.tsx")}\n${question("form.tsx")}\necho; echo "  - form.tsx"; cat > /dev/null\n`);
+  const { status, stdout } = run("add", "login-page", "--yes");
+  assert.equal(status, 0);
+  assert.deepEqual(calls(), ["n", "n"]);
+  assert.match(stdout, /Kept your own version of button\.tsx, form\.tsx/);
+});
+
 test("refuses names and options it doesn't know", () => {
   project("package.json", "components.json");
   for (const args of [["add", "buton"], ["add", "button;ls"], ["add"], ["add", "button", "--cwd=/"], ["steal"]]) {

@@ -14,6 +14,9 @@ npx heist-ui list               # show every component
 
 You need a React project with Tailwind 4.
 
+The files are yours to edit. If you add more later, `--yes` keeps the ones you
+changed, and `--overwrite` replaces them.
+
 ## Claude Code
 
 `init` also adds a skill, so Claude uses these components when you ask for
