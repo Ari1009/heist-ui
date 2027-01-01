@@ -55,11 +55,11 @@ export function RansomText({
   return (
     <Tag
       data-slot="heist-ransom-text"
-      className={cn("text-5xl leading-none", className)}
+      className={cn("text-5xl", className)}
       {...props}
     >
       <span className="sr-only">{children}</span>
-      <span aria-hidden="true" className="flex flex-wrap gap-x-[0.35em] gap-y-[0.2em]">
+      <span aria-hidden="true" className="flex flex-wrap gap-x-[0.35em] gap-y-[0.2em] leading-none">
         {words.map((word, wordIndex) => (
           <span key={wordIndex} className="flex max-w-full flex-wrap gap-y-[0.15em]">
             {Array.from(graphemes.segment(word), ({ segment }) => {

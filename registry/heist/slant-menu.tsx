@@ -52,14 +52,14 @@ export function SlantMenu({
     <nav
       data-slot="heist-slant-menu"
       aria-label="Menu"
-      className={cn("font-heist text-5xl leading-none uppercase", className)}
+      className={cn("font-heist text-5xl uppercase", className)}
       onKeyDown={(event) => {
         onKeyDown?.(event);
         if (!event.defaultPrevented) moveFocus(event);
       }}
       {...props}
     >
-      <ul className="flex flex-col items-start gap-1">
+      <ul className="flex flex-col items-start gap-[0.1em]">
         {items.map((item, index) => {
           const content = (
             <>
@@ -73,7 +73,7 @@ export function SlantMenu({
             "aria-current": item.value === value ? ("page" as const) : undefined,
             onClick: () => onSelect?.(item.value),
             className: cn(
-              "heist-focus relative isolate inline-flex max-w-full cursor-pointer items-baseline gap-3 px-5 py-1.5 text-left transition-transform duration-100",
+              "heist-focus relative isolate inline-flex max-w-full cursor-pointer items-baseline gap-3 px-5 py-1.5 text-left leading-[1.1] transition-transform duration-100",
               "before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:bg-heist-accent before:transition-transform before:duration-150 before:[clip-path:polygon(0_14%,97%_0,100%_78%,3%_100%)]",
               "hover:text-heist-on-accent hover:before:scale-x-100 motion-safe:hover:translate-x-3",
               "focus-visible:text-heist-on-accent focus-visible:before:scale-x-100",
