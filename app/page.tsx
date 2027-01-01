@@ -174,7 +174,7 @@ export default function Page() {
               </li>
               <li className="grid gap-3">
                 <p className="font-semibold">3. Ask for something</p>
-                <Copy wrap text="Make my settings page in the Heist UI style" />
+                <Copy text="Make my settings page in the Heist UI style" />
               </li>
             </ol>
           </div>
