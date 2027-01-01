@@ -1,0 +1,12 @@
+{
+  "name": "heist-ui",
+  "description": "The Heist UI skill for Claude Code.",
+  "owner": { "name": "Arihant Pal", "url": "https://ari1009.vercel.app" },
+  "plugins": [
+    {
+      "name": "heist-ui",
+      "source": "./",
+      "description": "Teaches Claude Code to build loud, slanted, Persona 5 inspired pages with ready made React components."
+    }
+  ]
+}
