@@ -7,19 +7,19 @@ them. Inspired by the menus in Persona 5.
 
 ## Install
 
-You need a React project with Tailwind 4. Set up [shadcn](https://ui.shadcn.com)
-once if you don't have it:
+You need a React project with Tailwind 4. Set it up once:
 
 ```bash
-npx shadcn@latest init
+npx heist-ui init
 ```
 
 Then add what you want. The code goes into `components/heist`, and it's yours to
 change.
 
 ```bash
-npx shadcn@latest add Ari1009/heist-ui/button   # one piece
-npx shadcn@latest add Ari1009/heist-ui/all      # everything
+npx heist-ui add button card   # a few pieces
+npx heist-ui add all           # everything
+npx heist-ui list              # show every name
 ```
 
 ```tsx
@@ -36,11 +36,8 @@ Type this in Claude Code to have it in all your projects:
 /plugin install heist-ui --marketplace Ari1009/heist-ui
 ```
 
-Or add it to one project only, so your whole team gets it:
-
-```bash
-npx shadcn@latest add Ari1009/heist-ui/skill
-```
+Or keep it in one project. `npx heist-ui init` already adds it there, so if you
+commit the file, your whole team gets it.
 
 Then ask for something like "make a pause menu that looks like Persona 5". You
 don't need to name Heist UI. Claude opens the skill by itself when you ask for
@@ -100,7 +97,12 @@ npm run build   # the site and the registry files
 npm run check   # checks the registry and the types
 ```
 
-The `cli` folder has a small `heist-ui` command that wraps the shadcn one.
+The `cli` folder has the `heist-ui` command. It runs
+[shadcn](https://ui.shadcn.com) for you, so this also works:
+
+```bash
+npx shadcn@latest add Ari1009/heist-ui/button
+```
 
 Components live in `registry/heist`, and `registry.json` lists them. The theme is
 also in `registry.json`. `npm run theme` copies it into the demo site, so the site
