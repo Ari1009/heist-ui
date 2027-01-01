@@ -72,6 +72,26 @@ check at the end. It's one text file, so you can
 | `accordion` | Questions that open to show the answer |
 | `toast` | A short message that slides in and leaves |
 | `wipe` | Slashes that cover the screen while the page changes |
+| `cut-in` | A strip that slams across the screen for a big moment |
+| `dialogue` | Game style talking, with text that types itself and choices |
+| `calendar-strip` | Five days in a row, and the current one is huge |
+| `results` | Numbers count up, then a rank stamps on |
+| `command-wheel` | A button that fans its choices out in a circle |
+| `navbar` | A slanted top bar, and a full screen menu on phones |
+| `carousel` | Tilted cards to swipe through |
+| `timeline` | Steps joined by a jagged line |
+| `command-palette` | Search for pages and actions with Ctrl+K |
+| `data-table` | A table you can sort, with cards on phones |
+
+And three whole pages, ready to fill in:
+
+![The portfolio page, pause menu and login page](docs/pages.png)
+
+| Name | What it is |
+| --- | --- |
+| [`portfolio-page`](https://heist-ui.vercel.app/pages/portfolio) | Title, projects, skills, story and contact |
+| [`pause-menu`](https://heist-ui.vercel.app/pages/pause-menu) | A full screen game menu with a panel for each item |
+| [`login-page`](https://heist-ui.vercel.app/pages/login) | Sign in and sign up, with error messages |
 
 They work with a keyboard, and the animations turn off for people who ask their
 device for less motion.
@@ -120,7 +140,6 @@ If this saved you some time, you can
 
 A fan project, not connected to Atlus or Sega. All code and shapes are original.
 The font is [Anton](https://fonts.google.com/specimen/Anton), under the Open Font
-License. The dialog, tabs, form and
-a few others are built on [Radix](https://www.radix-ui.com).
+License. The dialog, tabs, form and a few others are built on [Radix](https://www.radix-ui.com).
 
 [MIT](LICENSE)

@@ -18,12 +18,16 @@ nothing in the table below fits, and then follow the same theme.
 2. Install what is missing. Each one brings the theme with it:
 
    ```bash
-   npx heist-ui add button card --yes
+   npx heist-ui@latest add button card --yes
    ```
 
    Names: `button`, `slant-menu`, `dialog`, `tabs`, `ransom-text`, `chat`,
    `stat-chart`, `form`, `select`, `color-wheel`, `card`, `badge`, `progress`,
-   `accordion`, `toast`, `wipe`. Use `all` for everything.
+   `accordion`, `toast`, `wipe`, `cut-in`, `dialogue`, `calendar-strip`,
+   `results`, `command-wheel`, `navbar`, `carousel`, `timeline`,
+   `command-palette`, `data-table`. Use `all` for everything.
+   Whole pages: `portfolio-page`, `pause-menu`, `login-page`. For one of those,
+   start from it and change it, instead of putting the pieces together yourself.
 3. The project needs Tailwind 4 and a `components.json`. If that file is
    missing, run `npx heist-ui init --yes` first.
 
@@ -47,6 +51,19 @@ nothing in the table below fits, and then follow the same theme.
 | `chat`: `Chat`, `ChatMessage`, `ChatTyping` | Conversations. `from="me"` puts a message on the right |
 | `stat-chart`: `StatChart` | Comparing 3 to 8 numbers on the same scale. `stats`, `title`, `max` |
 | `wipe`: `WipeProvider`, `useWipe` | Big page changes: `wipe(() => router.push("/stats"))`. Not for small updates |
+| `cut-in`: `CutInProvider`, `useCutIn` | One big moment: `cutIn({ title: "Level up", text, image })`. It covers the screen for 2 seconds, so never for everyday messages. Use `toast` for those |
+| `dialogue`: `Dialogue` | A talking box for a story, a guide or an intro. `lines` of `{ name, text, portrait, choices, end }`. A choice can jump with `goTo` |
+| `calendar-strip`: `CalendarStrip` | Going day by day. `value` and `onValueChange` use `2027-04-09`. `notes` puts a word under a day. Not for picking a far away date |
+| `results`: `Results` | The end of a quiz, a game or a year. `title`, `results` of `{ label, value, unit }`, `rank`, and buttons as children |
+| `command-wheel`: `CommandWheel` | 3 to 6 quick actions with one word each. `label`, `items`, `onSelect` |
+| `navbar`: `Navbar` | The top of a page. `brand`, `items` of `{ label, href }`, `current`, `action`. It becomes a full screen menu on phones by itself. Links are plain `<a>` tags, so swap in the router's link for page changes |
+| `carousel`: `Carousel` | 3 to 8 cards to swipe through. `label`, and one child for each slide |
+| `timeline`: `Timeline`, `TimelineItem` | Jobs, steps or a roadmap. `title`, `date`, `current` |
+| `command-palette`: `CommandPalette` | Search with Ctrl+K. `commands` of `{ value, label, hint, keywords }`, `onSelect`, and a button as the child. Put it on a page once |
+| `data-table`: `DataTable` | Rows people compare or sort. `caption`, `columns`, `rows`, `rowKey`. No paging, so keep it under about 100 rows |
+| `portfolio-page`: `PortfolioPage` | A whole portfolio. Ask for real projects, skills and jobs, and don't make them up |
+| `pause-menu`: `PauseMenu` | A full screen menu. Each item can have `content` to show beside it |
+| `login-page`: `LoginPage` | Sign in and sign up. `onSignIn` and `onSignUp` give back a message if it failed, or nothing if it worked. It has no server part |
 
 ## Theme
 

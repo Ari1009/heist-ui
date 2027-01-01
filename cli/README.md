@@ -23,6 +23,7 @@ this style. To have it in all your projects:
 npx heist-ui skill --global
 ```
 
-Try every piece on the [demo site](https://heist-ui.vercel.app). See [GitHub](https://github.com/Ari1009/heist-ui) for the full list and how to
-change the colors. If it saved you some time, you can
+Try every piece on the [demo site](https://heist-ui.vercel.app). See
+[GitHub](https://github.com/Ari1009/heist-ui) for the full list and how to change
+the colors. If it saved you some time, you can
 [buy me a coffee](https://buymeacoffee.com/ari1009).
