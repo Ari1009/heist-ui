@@ -40,23 +40,185 @@
           "background-size": "10px 10px"
         },
         "@keyframes heist-pop": {
-          "from": { "opacity": "0", "transform": "scale(0.6) rotate(-10deg)" },
-          "70%": { "opacity": "1", "transform": "scale(1.05) rotate(1deg)" }
+          "from": {
+            "opacity": "0",
+            "transform": "scale(0.6) rotate(-10deg)"
+          },
+          "70%": {
+            "opacity": "1",
+            "transform": "scale(1.05) rotate(1deg)"
+          }
         },
         "@keyframes heist-slash": {
-          "from": { "opacity": "0", "transform": "translateX(-24px) skewX(-20deg)" }
+          "from": {
+            "opacity": "0",
+            "transform": "translateX(-24px) skewX(-20deg)"
+          }
         },
         "@keyframes heist-fade": {
-          "from": { "opacity": "0" }
+          "from": {
+            "opacity": "0"
+          }
         },
         "@keyframes heist-fade-out": {
-          "to": { "opacity": "0" }
+          "to": {
+            "opacity": "0"
+          }
         },
         "@keyframes heist-hop": {
-          "0%, 60%, 100%": { "transform": "none" },
-          "30%": { "transform": "translateY(-5px) rotate(12deg)" }
+          "0%, 60%, 100%": {
+            "transform": "none"
+          },
+          "30%": {
+            "transform": "translateY(-5px) rotate(12deg)"
+          }
         }
       }
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A cut out button with a hard shadow.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/button.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slant-menu",
+      "type": "registry:ui",
+      "title": "Slant menu",
+      "description": "A big tilted menu. Works with arrow keys.",
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/slant-menu.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/slant-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A pop-up with jagged edges.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Slanted tabs.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/tabs.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ransom-text",
+      "type": "registry:ui",
+      "title": "Ransom text",
+      "description": "A heading made of cut out letters.",
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/ransom-text.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/ransom-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat",
+      "type": "registry:ui",
+      "title": "Chat",
+      "description": "Chat bubbles and typing dots.",
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/chat.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/chat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat-chart",
+      "type": "registry:ui",
+      "title": "Stat chart",
+      "description": "A chart that compares 3 to 8 numbers.",
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/stat-chart.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/stat-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wipe",
+      "type": "registry:ui",
+      "title": "Wipe",
+      "description": "Slashes cover the screen while the page changes.",
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/wipe.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/wipe.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skill",
+      "type": "registry:item",
+      "title": "Claude Code skill",
+      "description": "Teaches Claude Code how to use Heist UI and get the style right.",
+      "files": [
+        {
+          "path": "skills/heist-ui/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/heist-ui/SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "all",
+      "type": "registry:item",
+      "title": "Everything",
+      "description": "Every component, the theme and the Claude Code skill.",
+      "registryDependencies": [
+        "Ari1009/heist-ui/button",
+        "Ari1009/heist-ui/slant-menu",
+        "Ari1009/heist-ui/dialog",
+        "Ari1009/heist-ui/tabs",
+        "Ari1009/heist-ui/ransom-text",
+        "Ari1009/heist-ui/chat",
+        "Ari1009/heist-ui/stat-chart",
+        "Ari1009/heist-ui/wipe",
+        "Ari1009/heist-ui/skill"
+      ]
     }
   ]
 }
