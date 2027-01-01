@@ -65,6 +65,15 @@
             "opacity": "0"
           }
         },
+        "@keyframes heist-strike": {
+          "from": { "transform": "translateX(-120%)" },
+          "15%, 82%": { "transform": "none" },
+          "to": { "transform": "translateX(120%)" }
+        },
+        "@keyframes heist-stamp": {
+          "from": { "opacity": "0", "transform": "scale(3) rotate(-35deg)" },
+          "70%": { "opacity": "1", "transform": "scale(0.9) rotate(4deg)" }
+        },
         "@keyframes heist-hop": {
           "0%, 60%, 100%": {
             "transform": "none"
