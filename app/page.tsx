@@ -115,8 +115,8 @@ export default function Page() {
         <div id="components" tabIndex={-1} className="outline-none">
           {pieces.map(({ name, title, text, tone, Demo }, index) => (
             <Section key={name} id={name} tone={tone} flip={index % 2 === 0} aria-labelledby={`${name}-title`}>
-              <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
-                <div className="grid min-w-0 justify-items-start gap-5">
+              <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20">
+                <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] justify-items-start gap-5">
                   <h2
                     id={`${name}-title`}
                     className="-rotate-3 font-heist text-6xl leading-none uppercase sm:text-7xl"
@@ -149,7 +149,7 @@ export default function Page() {
         </div>
 
         <Section id="claude" tabIndex={-1} tone="ink" flip aria-labelledby="claude-title">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-20">
+          <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-2 lg:gap-20">
             <div className="grid content-start gap-6">
               <h2
                 id="claude-title"
@@ -163,12 +163,12 @@ export default function Page() {
                 straight, and what to check before it says it&apos;s done.
               </p>
             </div>
-            <ol className="grid content-start gap-8 text-lg">
-              <li className="grid gap-3">
+            <ol className="grid grid-cols-[minmax(0,1fr)] content-start gap-8 text-lg">
+              <li className="grid grid-cols-[minmax(0,1fr)] gap-3">
                 <p className="font-semibold">1. Set up shadcn, if your project doesn&apos;t have it</p>
                 <Copy text="npx shadcn@latest init" />
               </li>
-              <li className="grid gap-3">
+              <li className="grid grid-cols-[minmax(0,1fr)] gap-3">
                 <p className="font-semibold">2. Add the skill</p>
                 <Copy text={`npx shadcn@latest add ${REPO}/skill`} />
               </li>
