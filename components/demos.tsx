@@ -202,7 +202,7 @@ export function StatChartDemo() {
         {thieves.map((thief, index) => (
           <Button
             key={thief.name}
-            variant={index === who ? "accent" : "ink"}
+            variant={index === who ? "accent" : "paper"}
             aria-pressed={index === who}
             onClick={() => setWho(index)}
           >
@@ -224,7 +224,7 @@ export function WipeDemo() {
       >
         {night ? "Night" : "Morning"}
       </p>
-      <Button size="lg" onClick={() => wipe(() => setNight((current) => !current))}>
+      <Button size="lg" variant="ink" onClick={() => wipe(() => setNight((current) => !current))}>
         Skip time
       </Button>
     </div>
