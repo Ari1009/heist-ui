@@ -30,11 +30,21 @@ import { Button } from "@/components/heist/button";
 
 ## Use it with Claude Code
 
+Type this in Claude Code to have it in all your projects:
+
+```
+/plugin install heist-ui --marketplace Ari1009/heist-ui
+```
+
+Or add it to one project only, so your whole team gets it:
+
 ```bash
 npx shadcn@latest add Ari1009/heist-ui/skill
 ```
 
-Then ask for something like "make my settings page in the Heist UI style".
+Then ask for something like "make a pause menu that looks like Persona 5". You
+don't need to name Heist UI. Claude opens the skill by itself when you ask for
+this style, and uses these components instead of writing its own.
 
 Without help, an AI tends to make a red page with crooked boxes. The skill tells
 Claude which components exist, what to tilt, what to leave straight, and what to
@@ -89,6 +99,8 @@ npm run dev     # the demo site
 npm run build   # the site and the registry files
 npm run check   # checks the registry and the types
 ```
+
+The `cli` folder has a small `heist-ui` command that wraps the shadcn one.
 
 Components live in `registry/heist`, and `registry.json` lists them. The theme is
 also in `registry.json`. `npm run theme` copies it into the demo site, so the site

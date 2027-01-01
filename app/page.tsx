@@ -249,12 +249,12 @@ export default function Page() {
                 <Copy text="npx shadcn@latest init" />
               </li>
               <li className="grid grid-cols-[minmax(0,1fr)] gap-3">
-                <p className="font-semibold">2. Add the skill</p>
-                <Copy text={`npx shadcn@latest add ${REPO}/skill`} />
+                <p className="font-semibold">2. Add the skill, by typing this in Claude Code</p>
+                <Copy text={`/plugin install heist-ui --marketplace ${REPO}`} />
               </li>
               <li className="grid gap-3">
                 <p className="font-semibold">3. Ask for something</p>
-                <Copy text="Make my settings page in the Heist UI style" />
+                <Copy text="Make a pause menu that looks like Persona 5" />
               </li>
             </ol>
           </div>
