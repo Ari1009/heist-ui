@@ -66,13 +66,25 @@
           }
         },
         "@keyframes heist-strike": {
-          "from": { "transform": "translateX(-120%)" },
-          "15%, 82%": { "transform": "none" },
-          "to": { "transform": "translateX(120%)" }
+          "from": {
+            "transform": "translateX(-120%)"
+          },
+          "15%, 82%": {
+            "transform": "none"
+          },
+          "to": {
+            "transform": "translateX(120%)"
+          }
         },
         "@keyframes heist-stamp": {
-          "from": { "opacity": "0", "transform": "scale(3) rotate(-35deg)" },
-          "70%": { "opacity": "1", "transform": "scale(0.9) rotate(4deg)" }
+          "from": {
+            "opacity": "0",
+            "transform": "scale(3) rotate(-35deg)"
+          },
+          "70%": {
+            "opacity": "1",
+            "transform": "scale(0.9) rotate(4deg)"
+          }
         },
         "@keyframes heist-hop": {
           "0%, 60%, 100%": {
@@ -317,6 +329,209 @@
       ]
     },
     {
+      "name": "cut-in",
+      "type": "registry:ui",
+      "title": "Cut-in",
+      "description": "A strip slams across the screen for a big moment.",
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/cut-in.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/cut-in.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialogue",
+      "type": "registry:ui",
+      "title": "Dialogue box",
+      "description": "Game style talking, with text that types itself and choices.",
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/dialogue.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/dialogue.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar-strip",
+      "type": "registry:ui",
+      "title": "Calendar strip",
+      "description": "Five days in a row. The current one is huge.",
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/calendar-strip.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/calendar-strip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "results",
+      "type": "registry:ui",
+      "title": "Results screen",
+      "description": "Numbers count up, then a rank stamps on.",
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/results.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/results.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-wheel",
+      "type": "registry:ui",
+      "title": "Command wheel",
+      "description": "A button that fans its choices out in a circle.",
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/command-wheel.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/command-wheel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "navbar",
+      "type": "registry:ui",
+      "title": "Navbar",
+      "description": "A slanted top bar, and a full screen menu on phones.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/navbar.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/navbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Tilted cards to swipe through.",
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/carousel.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Steps joined by a jagged line.",
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/timeline.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "Command palette",
+      "description": "Search for pages and actions with Ctrl+K.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/command-palette.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/command-palette.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "A table you can sort. Rows become cards on phones.",
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/data-table.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "portfolio-page",
+      "type": "registry:block",
+      "title": "Portfolio page",
+      "description": "A whole portfolio: title, projects, skills, story and contact.",
+      "registryDependencies": [
+        "Ari1009/heist-ui/theme",
+        "Ari1009/heist-ui/badge",
+        "Ari1009/heist-ui/button",
+        "Ari1009/heist-ui/card",
+        "Ari1009/heist-ui/carousel",
+        "Ari1009/heist-ui/navbar",
+        "Ari1009/heist-ui/ransom-text",
+        "Ari1009/heist-ui/stat-chart",
+        "Ari1009/heist-ui/timeline"
+      ],
+      "files": [
+        {
+          "path": "registry/heist/portfolio-page.tsx",
+          "type": "registry:component",
+          "target": "@components/heist/portfolio-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pause-menu",
+      "type": "registry:block",
+      "title": "Pause menu page",
+      "description": "A full screen game menu with a panel for each item.",
+      "registryDependencies": [
+        "Ari1009/heist-ui/theme",
+        "Ari1009/heist-ui/ransom-text",
+        "Ari1009/heist-ui/slant-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/heist/pause-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/heist/pause-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "login-page",
+      "type": "registry:block",
+      "title": "Login page",
+      "description": "Sign in and sign up, with error messages.",
+      "registryDependencies": [
+        "Ari1009/heist-ui/theme",
+        "Ari1009/heist-ui/button",
+        "Ari1009/heist-ui/form",
+        "Ari1009/heist-ui/ransom-text"
+      ],
+      "files": [
+        {
+          "path": "registry/heist/login-page.tsx",
+          "type": "registry:component",
+          "target": "@components/heist/login-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "skill",
       "type": "registry:item",
       "title": "Claude Code skill",
@@ -351,6 +566,19 @@
         "Ari1009/heist-ui/accordion",
         "Ari1009/heist-ui/toast",
         "Ari1009/heist-ui/wipe",
+        "Ari1009/heist-ui/cut-in",
+        "Ari1009/heist-ui/dialogue",
+        "Ari1009/heist-ui/calendar-strip",
+        "Ari1009/heist-ui/results",
+        "Ari1009/heist-ui/command-wheel",
+        "Ari1009/heist-ui/navbar",
+        "Ari1009/heist-ui/carousel",
+        "Ari1009/heist-ui/timeline",
+        "Ari1009/heist-ui/command-palette",
+        "Ari1009/heist-ui/data-table",
+        "Ari1009/heist-ui/portfolio-page",
+        "Ari1009/heist-ui/pause-menu",
+        "Ari1009/heist-ui/login-page",
         "Ari1009/heist-ui/skill"
       ]
     }
