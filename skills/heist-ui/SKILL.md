@@ -18,7 +18,8 @@ the project, so read and edit it there.
    ```
 
    Names: `button`, `slant-menu`, `dialog`, `tabs`, `ransom-text`, `chat`,
-   `stat-chart`, `form`, `wipe`. Use `all` for everything.
+   `stat-chart`, `form`, `select`, `color-wheel`, `card`, `badge`, `progress`,
+   `accordion`, `toast`, `wipe`. Use `all` for everything.
 3. The project needs Tailwind 4 and a `components.json`. If that file is
    missing, run `npx shadcn@latest init` first.
 
@@ -32,6 +33,13 @@ the project, so read and edit it there.
 | `tabs`: `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` | Switching views in one place. |
 | `ransom-text`: `RansomText` | One heading per page, 1 to 3 words. Takes a plain string. Set `as="h1"` for the page title, since it is an `h2` by default. `animate` drops the letters in. Change `seed` until the mix looks good |
 | `form`: `Input`, `Slider`, `Switch` | Settings and forms. Each takes a `label`. `Input` also takes `hint` and `error` |
+| `select`: `Select` | Picking one thing from a list. `label`, `options` |
+| `color-wheel`: `ColorWheel`, `parseColor`, `readableOn`, `contrast` | Letting someone pick a color. `value` and `onValueChange` use hex codes. `readableOn(hex)` gives the text color to use on it |
+| `card`: `Card`, `CardTitle` | One or a few panels, not a big grid. `tone`: `paper`, `ink`, `accent` |
+| `badge`: `Badge` | A status or count of 1 or 2 words. `tone` as above |
+| `progress`: `Progress` | Health, uploads, levels. `label`, `value`, `max`, `valueText` |
+| `accordion`: `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent` | Questions and answers, extra details. Needs `type="single"` or `"multiple"` |
+| `toast`: `ToastProvider`, `useToast` | Telling someone it worked: `toast({ title: "Saved" })`. Not for errors they must fix |
 | `chat`: `Chat`, `ChatMessage`, `ChatTyping` | Conversations. `from="me"` puts a message on the right |
 | `stat-chart`: `StatChart` | Comparing 3 to 8 numbers on the same scale. `stats`, `title`, `max` |
 | `wipe`: `WipeProvider`, `useWipe` | Big page changes: `wipe(() => router.push("/stats"))`. Not for small updates |
