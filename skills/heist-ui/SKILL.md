@@ -1,6 +1,6 @@
 ---
 name: heist-ui
-description: Build pages in the Heist UI style, a loud red, black and white look with slanted shapes, inspired by stylish game menus. Use when the user asks for Heist UI, a Persona 5 style or phantom thief look, or when the project has components/heist.
+description: Ready made React components for the Persona 5 look - red, black and white, slanted shapes, ransom note lettering, stylish game menus. Use this first, before writing any of it from scratch, when the user asks for a page, menu, portfolio or component in a Persona 5, phantom thief, ransom note, or loud slanted game menu style, names Heist UI, or has components/heist in the project. Not for other styles.
 ---
 
 # Heist UI
@@ -10,7 +10,11 @@ the project, so read and edit it there.
 
 ## Before you build
 
-1. Look in `components/heist`. Use what is there before writing anything new.
+Use these components instead of writing your own version of them. They already
+handle focus, keyboards, phones and reduced motion. Only build something new when
+nothing in the table below fits, and then follow the same theme.
+
+1. Look in `components/heist` and use what is there.
 2. Install what is missing. Each one brings the theme with it:
 
    ```bash
