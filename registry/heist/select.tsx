@@ -53,7 +53,7 @@ export function Select({
             position="popper"
             sideOffset={8}
             collisionPadding={12}
-            className="z-50 max-h-(--radix-select-content-available-height) min-w-(--radix-select-trigger-width) border-4 border-heist-ink bg-heist-ink text-heist-paper shadow-[7px_7px_0_var(--heist-accent)] outline-3 outline-heist-paper motion-safe:data-[state=open]:animate-[heist-fade_120ms_ease-out_both]"
+            className="z-50 max-h-(--radix-select-content-available-height) min-w-(--radix-select-trigger-width) border-4 border-heist-paper bg-heist-ink text-heist-paper shadow-[0_0_0_3px_var(--heist-ink),8px_8px_0_3px_var(--heist-ink)] motion-safe:data-[state=open]:animate-[heist-fade_120ms_ease-out_both]"
           >
             <SelectPrimitive.Viewport>
               {options.map((option) => (
