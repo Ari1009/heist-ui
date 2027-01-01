@@ -37,7 +37,7 @@ export function Hero() {
       </div>
 
       <div className="flex flex-col justify-center gap-8 px-6 pt-14 pb-10 sm:px-12 lg:pr-0">
-        <RansomText as="h1" seed={7} animate className="text-[clamp(3rem,18vw,8.5rem)] lg:text-[clamp(7rem,12vw,10.5rem)]">
+        <RansomText as="h1" seed={7} animate className="text-[clamp(3rem,18vw,8.5rem)] lg:text-[clamp(5rem,11vw,11rem)]">
           Heist UI
         </RansomText>
         <p className="max-w-md text-lg leading-relaxed font-semibold lg:max-w-sm xl:max-w-md">
