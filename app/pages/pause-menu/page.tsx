@@ -10,7 +10,8 @@ export default function Page() {
   return (
     <PauseMenu
       onSelect={(value) => {
-        if (value === "quit") window.location.assign("/");
+        // The demo also runs inside a frame on the home page.
+        if (value === "quit") window.top?.location.assign("/");
       }}
       items={[
         {

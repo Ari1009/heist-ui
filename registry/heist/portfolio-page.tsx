@@ -135,8 +135,8 @@ export function PortfolioPage({
               </div>
             </div>
             {picture && (
-              <div className="relative isolate mx-auto aspect-[4/5] w-full max-w-sm rotate-3 border-8 border-heist-ink bg-heist-paper text-heist-ink before:absolute before:-inset-2 before:-z-10 before:translate-x-5 before:translate-y-5 before:bg-heist-ink">
-                <div className="size-full overflow-hidden [&_img]:size-full [&_img]:object-cover [&_svg]:size-full">
+              <div className="relative isolate mx-auto aspect-[4/5] w-full max-w-sm rotate-3 border-8 border-heist-ink text-heist-ink before:absolute before:-inset-2 before:-z-10 before:translate-x-5 before:translate-y-5 before:bg-heist-ink">
+                <div className="size-full overflow-hidden bg-heist-paper [&_img]:size-full [&_img]:object-cover [&_svg]:size-full">
                   {picture}
                 </div>
               </div>
@@ -145,34 +145,36 @@ export function PortfolioPage({
         </section>
 
         <Section tone="ink" flip id="work" aria-labelledby="work-title">
-          <h2 id="work-title" className={cn(heading, "-rotate-3")}>
-            Work
-          </h2>
-          <Carousel label="Projects" className="mt-6">
-            {projects.map((project, index) => (
-              <Card key={project.title} tone={index % 2 ? "accent" : "paper"}>
-                <CardTitle>{project.title}</CardTitle>
-                <p className="leading-relaxed">{project.text}</p>
-                {project.tags && (
-                  <ul className="flex flex-wrap gap-2 self-end pt-2">
-                    {project.tags.map((tag) => (
-                      <li key={tag}>
-                        <Badge tone="ink">{tag}</Badge>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {project.href && (
-                  <a
-                    href={project.href}
-                    className="heist-focus w-fit self-end font-semibold underline decoration-2 underline-offset-4"
-                  >
-                    Open<span className="sr-only"> {project.title}</span>
-                  </a>
-                )}
-              </Card>
-            ))}
-          </Carousel>
+          <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
+            <h2 id="work-title" className={cn(heading, "-rotate-3")}>
+              Work
+            </h2>
+            <Carousel label="Projects">
+              {projects.map((project, index) => (
+                <Card key={project.title} tone={index % 2 ? "accent" : "paper"}>
+                  <CardTitle>{project.title}</CardTitle>
+                  <p className="leading-relaxed">{project.text}</p>
+                  {project.tags && (
+                    <ul className="flex flex-wrap gap-2 self-end pt-2">
+                      {project.tags.map((tag) => (
+                        <li key={tag}>
+                          <Badge tone="ink">{tag}</Badge>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {project.href && (
+                    <a
+                      href={project.href}
+                      className="heist-focus w-fit self-end font-semibold underline decoration-2 underline-offset-4"
+                    >
+                      Open<span className="sr-only"> {project.title}</span>
+                    </a>
+                  )}
+                </Card>
+              ))}
+            </Carousel>
+          </div>
         </Section>
 
         <Section tone="paper" id="skills" aria-labelledby="skills-title">

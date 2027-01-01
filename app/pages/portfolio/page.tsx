@@ -15,7 +15,6 @@ export default function Page() {
       email="mika@example.com"
       links={[
         { label: "GitHub", href: "https://github.com/Ari1009/heist-ui" },
-        { label: "Back to Heist UI", href: "/" },
       ]}
       projects={[
         {
