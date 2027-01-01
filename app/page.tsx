@@ -240,6 +240,10 @@ function Code({ name }: { name: string }) {
         <span className="group-open:hidden">Show the code</span>
         <span className="hidden group-open:inline">Hide the code</span>
       </summary>
+      <p className="mt-4">
+        When you add it, this is <code>components/heist/{name}.tsx</code> in your project. Change
+        any line, or ask Claude to.
+      </p>
       <pre
         tabIndex={0}
         className="heist-focus mt-5 max-h-[30rem] overflow-auto border-2 border-heist-paper bg-heist-ink p-5 font-mono text-[13px] leading-relaxed text-heist-paper"

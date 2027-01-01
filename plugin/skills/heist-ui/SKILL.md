@@ -65,6 +65,20 @@ nothing in the table below fits, and then follow the same theme.
 | `pause-menu`: `PauseMenu` | A full screen menu. Each item can have `content` to show beside it |
 | `login-page`: `LoginPage` | Sign in and sign up. `onSignIn` and `onSignUp` give back a message if it failed, or nothing if it worked. It has no server part |
 
+## Changing a component
+
+These are the project's own files, so edit them when the user wants something
+different. Don't wrap a component or write a second version of it.
+
+- For one place, pass `className`. It wins over the built in classes.
+  `cut-in`, `toast`, `wipe` and `command-palette` don't take one, so edit those files.
+- For every place, edit the file in `components/heist`. Add a variant to its
+  `variant` or `tone` list instead of copying the file.
+- For colors, change the CSS variables below, never the component files.
+- Someone may have edited a file already, so read it before you rely on it.
+- `npx heist-ui@latest add … --yes` keeps edited files. `--overwrite` throws the
+  edits away, so only use it when the user asks for the original back.
+
 ## Theme
 
 Use these Tailwind names, not fixed colors: `heist-accent`, `heist-on-accent`

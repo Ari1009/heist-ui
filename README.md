@@ -30,6 +30,22 @@ import { Button } from "@/components/heist/button";
 <Button size="lg">Start</Button>;
 ```
 
+## Edit anything
+
+There's no package to work around. Every component is a normal file in your
+project, so open it and change it, or ask Claude to:
+
+```
+Make the button in components/heist taller, and add a "danger" variant.
+```
+
+- **One place:** pass `className`, like `<Button className="w-full">`.
+- **Everywhere:** edit the file in `components/heist`.
+- **Colors:** change them once in your CSS, [as below](#change-the-color).
+
+When you add more pieces later, `npx heist-ui add navbar --yes` keeps the files you
+changed. Add `--overwrite` if you want the original back.
+
 ## Use it with Claude Code
 
 Type this in Claude Code to have it in all your projects:
@@ -98,7 +114,8 @@ device for less motion.
 
 ## Change the color
 
-The demo site has a color wheel that writes this for you. Or set these two in
+The demo site has a color wheel that writes this for you, and remembers your
+colors if you refresh. Or set these two in
 your CSS. A light color needs dark text on it.
 
 ```css
