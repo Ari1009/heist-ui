@@ -56,7 +56,7 @@ export function Hero() {
           items={items}
           value={current}
           onSelect={go}
-          className="text-[clamp(2.6rem,5.2vw,5rem)]"
+          className="text-[clamp(2rem,10.5vw,3.5rem)] lg:text-[clamp(3rem,5.2vw,5rem)]"
         />
         <Copy text="npx shadcn@latest add Ari1009/heist-ui/all" />
       </div>
