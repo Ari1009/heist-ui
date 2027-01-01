@@ -15,11 +15,14 @@ type Wipe = (action: Action) => Promise<void>;
 const WipeContext = createContext<Wipe | null>(null);
 
 const slabs = [
-  { color: "bg-heist-accent", top: "-5%", height: "42%" },
-  { color: "bg-heist-ink", top: "24%", height: "32%" },
-  { color: "bg-heist-accent", top: "46%", height: "32%" },
-  { color: "bg-heist-ink", top: "68%", height: "40%" },
+  { color: "bg-heist-accent", top: "-30%", height: "46%" },
+  { color: "bg-heist-ink", top: "12%", height: "36%" },
+  { color: "bg-heist-accent", top: "44%", height: "36%" },
+  { color: "bg-heist-ink", top: "76%", height: "54%" },
 ];
+const HIDDEN_LEFT = "rotate(-9deg) translateX(-130%) skewX(-18deg)";
+const COVERING = "rotate(-9deg) translateX(0%) skewX(-18deg)";
+const HIDDEN_RIGHT = "rotate(-9deg) translateX(130%) skewX(-18deg)";
 const DURATION = 260;
 const STAGGER = 50;
 
@@ -53,13 +56,13 @@ export function WipeProvider({ children }: { children: ReactNode }) {
       try {
         if (!still) {
           setActive(true);
-          await slide("translateX(-130%) skewX(-18deg)", "translateX(0) skewX(-18deg)");
+          await slide(HIDDEN_LEFT, COVERING);
         }
         await action();
       } finally {
         if (!still) {
           await wait(60);
-          await slide("translateX(0) skewX(-18deg)", "translateX(130%) skewX(-18deg)");
+          await slide(COVERING, HIDDEN_RIGHT);
           setActive(false);
         }
         busy.current = false;
@@ -82,11 +85,11 @@ export function WipeProvider({ children }: { children: ReactNode }) {
         {slabs.map((slab, index) => (
           <div
             key={index}
-            className={`absolute -inset-x-1/4 ${slab.color}`}
+            className={`absolute -inset-x-1/3 ${slab.color}`}
             style={{
               top: slab.top,
               height: slab.height,
-              transform: "translateX(-130%) skewX(-18deg)",
+              transform: HIDDEN_LEFT,
             }}
           />
         ))}
