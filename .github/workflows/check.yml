@@ -21,3 +21,5 @@ jobs:
       - run: npm run theme
       - run: npm run build
       - run: npm run check
+      - run: npm test
+        working-directory: cli

@@ -40,3 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 /public/r
+
+# copied in by cli/prepack.js
+/cli/items.json
+/cli/SKILL.md
+/cli/LICENSE
+*.tgz
