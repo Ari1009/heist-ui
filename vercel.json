@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/google7166886e8d924528.html", "destination": "/google7166886e8d924528" }
+  ]
+}
