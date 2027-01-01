@@ -3,7 +3,9 @@
 Loud, slanted React components, and a skill that teaches Claude Code how to use
 them. Inspired by the menus in Persona 5.
 
-![The Heist UI home page](docs/home.png)
+**[Try every piece on the demo site](https://heist-ui.vercel.app)**
+
+[![The Heist UI home page](docs/home.png)](https://heist-ui.vercel.app)
 
 ## Install
 

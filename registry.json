@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "heist",
-  "homepage": "https://github.com/Ari1009/heist-ui",
+  "homepage": "https://heist-ui.vercel.app",
   "items": [
     {
       "name": "theme",

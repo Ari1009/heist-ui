@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Add loud, slanted React components to your project, and teach Claude Code how to use them.",
   "keywords": ["shadcn", "react", "tailwindcss", "components", "ui", "persona5", "claude-code", "skill"],
-  "homepage": "https://github.com/Ari1009/heist-ui#readme",
+  "homepage": "https://heist-ui.vercel.app",
   "repository": { "type": "git", "url": "git+https://github.com/Ari1009/heist-ui.git", "directory": "cli" },
   "bugs": "https://github.com/Ari1009/heist-ui/issues",
   "funding": ["https://github.com/sponsors/Ari1009", "https://buymeacoffee.com/ari1009"],
