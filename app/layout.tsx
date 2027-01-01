@@ -11,9 +11,11 @@ const description =
   "Loud, slanted React components you can install with shadcn. Comes with a skill that teaches Claude Code the style.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://heist-ui.vercel.app"),
   title: "Heist UI",
   description,
-  openGraph: { title: "Heist UI", description, type: "website" },
+  openGraph: { title: "Heist UI", description, type: "website", url: "/" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#0a0a0a" };
