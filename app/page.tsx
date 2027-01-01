@@ -21,6 +21,7 @@ import {
   ToastDemo,
   WipeDemo,
 } from "@/components/demos";
+import { Button } from "@/registry/heist/button";
 import { Hero } from "@/components/hero";
 import { cn } from "@/lib/utils";
 
@@ -29,8 +30,6 @@ const REPO = "Ari1009/heist-ui";
 const links = [
   ["GitHub", `https://github.com/${REPO}`],
   ["Made by Arihant", "https://ari1009.vercel.app"],
-  ["Sponsor me", "https://github.com/sponsors/Ari1009"],
-  ["Buy me a coffee", "https://buymeacoffee.com/ari1009"],
 ];
 
 const pieces: { name: string; title: string; text: string; tone: Tone; Demo: ComponentType }[] = [
@@ -291,6 +290,14 @@ export default function Page() {
             Inspired by the menus in Persona 5. A fan project with its own code and shapes, not
             connected to Atlus or Sega.
           </p>
+          <div className="flex flex-wrap gap-6">
+            <Button asChild>
+              <a href="https://buymeacoffee.com/ari1009">Buy me a coffee</a>
+            </Button>
+            <Button asChild variant="paper">
+              <a href="https://github.com/sponsors/Ari1009">Sponsor me</a>
+            </Button>
+          </div>
           <ul className="flex flex-wrap gap-x-6 gap-y-3 font-semibold">
             {links.map(([label, href]) => (
               <li key={href}>
