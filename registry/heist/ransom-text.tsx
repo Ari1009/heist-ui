@@ -16,7 +16,6 @@ const papers = [
   "bg-heist-paper text-heist-ink",
   "bg-heist-accent text-heist-on-accent",
   "bg-heist-paper text-heist-accent",
-  "bg-heist-ink text-heist-paper",
 ];
 const faces = [
   "font-heist",
@@ -50,7 +49,7 @@ export function RansomText({
   ...props
 }: RansomTextProps) {
   let count = 0;
-  let lastPaper = -1;
+  let lastColor = "";
   const words = children.split(/\s+/).filter(Boolean);
 
   return (
@@ -67,9 +66,10 @@ export function RansomText({
               const index = count++;
               const pick = (salt: number) => random(seed * 997 + index * 31 + salt);
               let paper = Math.floor(pick(1) * papers.length);
-              // Two of the same paper in a row reads as one block.
-              if (paper === lastPaper) paper = (paper + 1) % papers.length;
-              lastPaper = paper;
+              // Two letters in a row on the same color look like one block.
+              const color = () => papers[paper].split(" ")[0];
+              while (color() === lastColor) paper = (paper + 1) % papers.length;
+              lastColor = color();
               return (
                 <span
                   key={index}
