@@ -1,0 +1,70 @@
+/* Made by scripts/theme.mjs from registry.json. Edit that instead. */
+
+@import "@fontsource/anton";
+
+:root {
+  --heist-accent: #d80d1e;
+  --heist-on-accent: #ffffff;
+  --heist-ink: #0a0a0a;
+  --heist-paper: #f7f4ec;
+}
+
+@theme inline {
+  --font-heist: Anton, Impact, 'Arial Narrow Bold', sans-serif;
+  --color-heist-accent: var(--heist-accent);
+  --color-heist-on-accent: var(--heist-on-accent);
+  --color-heist-ink: var(--heist-ink);
+  --color-heist-paper: var(--heist-paper);
+}
+
+@utility heist-focus {
+  &:focus-visible {
+    outline: 3px solid var(--heist-paper);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 9px var(--heist-ink);
+  }
+}
+
+@utility heist-halftone {
+  background-image: radial-gradient(currentColor 28%, transparent 30%);
+  background-size: 10px 10px;
+}
+
+@keyframes heist-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-10deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.05) rotate(1deg);
+  }
+}
+
+@keyframes heist-slash {
+  from {
+    opacity: 0;
+    transform: translateX(-24px) skewX(-20deg);
+  }
+}
+
+@keyframes heist-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes heist-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes heist-hop {
+  0%, 60%, 100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-5px) rotate(12deg);
+  }
+}

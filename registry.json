@@ -1,0 +1,62 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "heist",
+  "homepage": "https://github.com/Ari1009/heist-ui",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:style",
+      "title": "Heist theme",
+      "description": "Colors, font and animations every Heist UI component needs.",
+      "dependencies": ["@fontsource/anton"],
+      "cssVars": {
+        "theme": {
+          "font-heist": "Anton, Impact, 'Arial Narrow Bold', sans-serif"
+        },
+        "light": {
+          "heist-accent": "#d80d1e",
+          "heist-on-accent": "#ffffff",
+          "heist-ink": "#0a0a0a",
+          "heist-paper": "#f7f4ec"
+        },
+        "dark": {
+          "heist-accent": "#d80d1e",
+          "heist-on-accent": "#ffffff",
+          "heist-ink": "#0a0a0a",
+          "heist-paper": "#f7f4ec"
+        }
+      },
+      "css": {
+        "@import \"@fontsource/anton\"": {},
+        "@utility heist-focus": {
+          "&:focus-visible": {
+            "outline": "3px solid var(--heist-paper)",
+            "outline-offset": "3px",
+            "box-shadow": "0 0 0 9px var(--heist-ink)"
+          }
+        },
+        "@utility heist-halftone": {
+          "background-image": "radial-gradient(currentColor 28%, transparent 30%)",
+          "background-size": "10px 10px"
+        },
+        "@keyframes heist-pop": {
+          "from": { "opacity": "0", "transform": "scale(0.6) rotate(-10deg)" },
+          "70%": { "opacity": "1", "transform": "scale(1.05) rotate(1deg)" }
+        },
+        "@keyframes heist-slash": {
+          "from": { "opacity": "0", "transform": "translateX(-24px) skewX(-20deg)" }
+        },
+        "@keyframes heist-fade": {
+          "from": { "opacity": "0" }
+        },
+        "@keyframes heist-fade-out": {
+          "to": { "opacity": "0" }
+        },
+        "@keyframes heist-hop": {
+          "0%, 60%, 100%": { "transform": "none" },
+          "30%": { "transform": "translateY(-5px) rotate(12deg)" }
+        }
+      }
+    }
+  ]
+}
