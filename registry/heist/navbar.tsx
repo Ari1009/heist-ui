@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Dialog } from "radix-ui";
 
 import { cn } from "@/lib/utils";
@@ -34,6 +34,7 @@ export function Navbar({
   className,
 }: NavbarProps) {
   const [open, setOpen] = useState(false);
+  const followed = useRef(false);
   return (
     <header
       data-slot="heist-navbar"
@@ -83,6 +84,11 @@ export function Navbar({
             <Dialog.Portal>
               <Dialog.Content
                 aria-describedby={undefined}
+                onCloseAutoFocus={(event) => {
+                  // After a link, going back to the button would scroll away again.
+                  if (followed.current) event.preventDefault();
+                  followed.current = false;
+                }}
                 className="fixed inset-0 z-50 overflow-y-auto bg-heist-accent text-heist-on-accent outline-none data-[state=open]:animate-[heist-fade_120ms_ease-out_both]"
               >
                 <div
@@ -109,7 +115,10 @@ export function Navbar({
                           <a
                             href={item.href}
                             aria-current={item.href === current ? "page" : undefined}
-                            onClick={() => setOpen(false)}
+                            onClick={() => {
+                              followed.current = true;
+                              setOpen(false);
+                            }}
                             className="heist-focus inline-block max-w-full bg-heist-paper px-5 py-2 font-heist text-4xl leading-tight break-words text-heist-ink uppercase hover:bg-heist-ink hover:text-heist-paper aria-[current]:bg-heist-ink aria-[current]:text-heist-paper aria-[current]:outline-4 aria-[current]:outline-heist-paper motion-safe:animate-[heist-slash_220ms_ease-out_backwards]"
                             style={{ animationDelay: `${index * 50}ms` }}
                           >

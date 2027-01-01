@@ -49,6 +49,8 @@ export function CommandPalette({
   const [text, setText] = useState("");
   const [at, setAt] = useState(0);
   const list = useRef<HTMLUListElement>(null);
+  const opener = useRef<Element | null>(null);
+  const picked = useRef<string | null>(null);
   const found = search(commands, text);
   const active = Math.min(at, found.length - 1);
 
@@ -77,8 +79,8 @@ export function CommandPalette({
   }, [active, open]);
 
   const run = (command: Command) => {
+    picked.current = command.value;
     change(false);
-    onSelect(command.value);
   };
 
   return (
@@ -90,6 +92,19 @@ export function CommandPalette({
           <Dialog.Content
             aria-describedby={undefined}
             data-slot="heist-command-palette"
+            onOpenAutoFocus={() => {
+              opener.current = document.activeElement;
+            }}
+            onCloseAutoFocus={(event) => {
+              // Give the focus back without scrolling, and only then run the
+              // command, so it can scroll or move the focus itself.
+              event.preventDefault();
+              if (opener.current instanceof HTMLElement)
+                opener.current.focus({ preventScroll: true });
+              const value = picked.current;
+              picked.current = null;
+              if (value !== null) onSelect(value);
+            }}
             className="pointer-events-auto relative isolate grid w-full max-w-xl grid-cols-[minmax(0,1fr)] gap-3 p-4 text-heist-paper outline-none before:absolute before:inset-0 before:-z-10 before:bg-heist-ink before:[clip-path:polygon(0_8px,calc(100%-10px)_0,100%_calc(100%-8px),10px_100%)] after:absolute after:-inset-2 after:-z-20 after:bg-heist-accent after:[clip-path:polygon(8px_0,100%_10px,calc(100%-10px)_100%,0_calc(100%-8px))] motion-safe:data-[state=open]:animate-[heist-slash_160ms_ease-out_both] sm:p-6"
           >
             <Dialog.Title className="sr-only">Search</Dialog.Title>
