@@ -46,7 +46,7 @@ export function Hero() {
         </p>
       </div>
 
-      <div className="relative isolate flex flex-col justify-center gap-10 px-6 pt-24 pb-[calc(6vw+3rem)] text-heist-paper sm:px-12 lg:pt-10 lg:pl-20 xl:pl-28">
+      <div className="relative isolate flex flex-col justify-center gap-10 px-6 pt-24 pb-[calc(6vw+3rem)] text-heist-paper sm:px-12 lg:pt-10 lg:pl-20">
         {/* On small screens the dark part sits under the menu instead of beside it. */}
         <div aria-hidden="true" className="absolute inset-0 -z-10 lg:hidden">
           <div className="absolute inset-0 bg-heist-paper [clip-path:polygon(0_3.5rem,100%_0,100%_100%,0_100%)]" />
@@ -56,7 +56,7 @@ export function Hero() {
           items={items}
           value={current}
           onSelect={go}
-          className="text-[clamp(2rem,10.5vw,3.5rem)] lg:text-[clamp(3rem,5.2vw,5rem)]"
+          className="text-[clamp(2rem,10.5vw,3.5rem)] lg:text-[4vw] xl:text-[clamp(3rem,4.4vw,5.5rem)]"
         />
         <Copy text="npx shadcn@latest add Ari1009/heist-ui/all" />
       </div>
