@@ -192,6 +192,108 @@
       ]
     },
     {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A dropdown list with its label.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/select.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-wheel",
+      "type": "registry:ui",
+      "title": "Color wheel",
+      "description": "Pick a color, or type any color code.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/color-wheel.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/color-wheel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A cut out panel with a hard shadow.",
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/card.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A small slanted label.",
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/badge.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress bar",
+      "description": "A bar like the ones for health in games.",
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/progress.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Questions that open to show the answer.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/accordion.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A short message that slides in and leaves.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/toast.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/toast.tsx"
+        }
+      ]
+    },
+    {
       "name": "wipe",
       "type": "registry:ui",
       "title": "Wipe",
@@ -232,6 +334,13 @@
         "Ari1009/heist-ui/chat",
         "Ari1009/heist-ui/stat-chart",
         "Ari1009/heist-ui/form",
+        "Ari1009/heist-ui/select",
+        "Ari1009/heist-ui/color-wheel",
+        "Ari1009/heist-ui/card",
+        "Ari1009/heist-ui/badge",
+        "Ari1009/heist-ui/progress",
+        "Ari1009/heist-ui/accordion",
+        "Ari1009/heist-ui/toast",
         "Ari1009/heist-ui/wipe",
         "Ari1009/heist-ui/skill"
       ]
