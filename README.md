@@ -49,7 +49,7 @@ this style, and uses these components instead of writing its own.
 Without help, an AI tends to make a red page with crooked boxes. The skill tells
 Claude which components exist, what to tilt, what to leave straight, and what to
 check at the end. It's one text file, so you can
-[read it](skills/heist-ui/SKILL.md) before you add it.
+[read it](plugin/skills/heist-ui/SKILL.md) before you add it.
 
 ## What's inside
 

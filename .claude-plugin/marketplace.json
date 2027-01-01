@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "heist-ui",
-      "source": "./",
+      "source": "./plugin",
       "description": "Teaches Claude Code to build loud, slanted, Persona 5 inspired pages with ready made React components."
     }
   ]

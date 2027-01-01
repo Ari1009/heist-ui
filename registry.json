@@ -314,7 +314,7 @@
       "description": "Teaches Claude Code how to use Heist UI and get the style right.",
       "files": [
         {
-          "path": "skills/heist-ui/SKILL.md",
+          "path": "plugin/skills/heist-ui/SKILL.md",
           "type": "registry:file",
           "target": "~/.claude/skills/heist-ui/SKILL.md"
         }
