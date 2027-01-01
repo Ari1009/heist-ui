@@ -54,6 +54,7 @@ check at the end. It's one text file, so you can
 | `chat` | Chat bubbles and typing dots |
 | `stat-chart` | A chart that compares 3 to 8 numbers |
 | `tabs` | Slanted tabs |
+| `form` | A text field, a slider and a switch |
 | `wipe` | Slashes that cover the screen while the page changes |
 
 They work with a keyboard, and the animations turn off for people who ask their

@@ -13,6 +13,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/registry/heist/dialog";
+import { Input, Slider, Switch } from "@/registry/heist/form";
 import { RansomText } from "@/registry/heist/ransom-text";
 import { SlantMenu } from "@/registry/heist/slant-menu";
 import { StatChart } from "@/registry/heist/stat-chart";
@@ -210,6 +211,24 @@ export function StatChartDemo() {
           </Button>
         ))}
       </div>
+    </div>
+  );
+}
+
+export function FormDemo() {
+  const [name, setName] = useState("");
+  return (
+    <div className="grid w-full max-w-md grid-cols-[minmax(0,1fr)] gap-7">
+      <Input
+        label="Code name"
+        value={name}
+        maxLength={40}
+        onChange={(event) => setName(event.target.value)}
+        error={/\d/.test(name) ? "No numbers, they're easy to trace." : undefined}
+        hint="What the crew calls you."
+      />
+      <Slider label="Volume" defaultValue={70} />
+      <Switch label="Lights off" hint="Harder to see, easier to trip." defaultChecked />
     </div>
   );
 }

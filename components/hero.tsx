@@ -8,7 +8,7 @@ import { useWipe } from "@/registry/heist/wipe";
 import { Copy } from "./copy";
 
 const items = [
-  { value: "components", label: "Components", hint: "8 pieces" },
+  { value: "components", label: "Components", hint: "9 pieces" },
   { value: "claude", label: "Claude Code", hint: "the skill" },
   { value: "colors", label: "Colors", hint: "pick one" },
   { value: "github", label: "GitHub", href: "https://github.com/Ari1009/heist-ui" },

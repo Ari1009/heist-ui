@@ -8,6 +8,7 @@ import {
   ButtonDemo,
   ChatDemo,
   DialogDemo,
+  FormDemo,
   RansomTextDemo,
   SlantMenuDemo,
   StatChartDemo,
@@ -68,6 +69,13 @@ const pieces: { name: string; title: string; text: string; tone: Tone; Demo: Com
     text: "Switch between a few views in the same spot.",
     tone: "paper",
     Demo: TabsDemo,
+  },
+  {
+    name: "form",
+    title: "Form",
+    text: "A text field, a slider and a switch. Each comes with its label.",
+    tone: "ink",
+    Demo: FormDemo,
   },
   {
     name: "wipe",
@@ -148,7 +156,7 @@ export default function Page() {
           ))}
         </div>
 
-        <Section id="claude" tabIndex={-1} tone="ink" flip aria-labelledby="claude-title">
+        <Section id="claude" tabIndex={-1} tone="ink" aria-labelledby="claude-title">
           <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-2 lg:gap-20">
             <div className="grid content-start gap-6">
               <h2
@@ -180,7 +188,7 @@ export default function Page() {
           </div>
         </Section>
 
-        <Section id="colors" tabIndex={-1} tone="paper" aria-labelledby="colors-title">
+        <Section id="colors" tabIndex={-1} tone="paper" flip aria-labelledby="colors-title">
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
             <div className="grid gap-5">
               <h2
