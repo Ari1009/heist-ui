@@ -262,7 +262,7 @@ export default function Page() {
         </Section>
 
         <Section id="colors" tabIndex={-1} tone="paper" aria-labelledby="colors-title">
-          <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20">
+          <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
             <div className="grid grid-cols-[minmax(0,1fr)] content-start justify-items-start gap-5">
               <h2
                 id="colors-title"

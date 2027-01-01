@@ -68,7 +68,7 @@ export function Colors() {
   ].join("\n");
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 sm:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] sm:gap-12">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] sm:gap-10">
       <div className="grid content-start gap-6">
         <div role="group" aria-label="Color to change" className="flex gap-2">
           {parts.map(({ key, name }) => (
