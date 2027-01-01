@@ -55,6 +55,13 @@ check at the end. It's one text file, so you can
 | `stat-chart` | A chart that compares 3 to 8 numbers |
 | `tabs` | Slanted tabs |
 | `form` | A text field, a slider and a switch |
+| `select` | A dropdown list |
+| `color-wheel` | Pick a color, or type any color code |
+| `card` | A cut out panel with a hard shadow |
+| `badge` | A small slanted label |
+| `progress` | A health bar style progress bar |
+| `accordion` | Questions that open to show the answer |
+| `toast` | A short message that slides in and leaves |
 | `wipe` | Slashes that cover the screen while the page changes |
 
 They work with a keyboard, and the animations turn off for people who ask their
@@ -62,7 +69,8 @@ device for less motion.
 
 ## Change the color
 
-Set these two in your CSS. A light color needs dark text on it.
+The demo site has a color wheel that writes this for you. Or set these two in
+your CSS. A light color needs dark text on it.
 
 ```css
 :root {
@@ -86,10 +94,17 @@ Components live in `registry/heist`, and `registry.json` lists them. The theme i
 also in `registry.json`. `npm run theme` copies it into the demo site, so the site
 always uses what people install.
 
+## Support
+
+If this saved you some time, you can
+[sponsor me](https://github.com/sponsors/Ari1009) or
+[buy me a coffee](https://buymeacoffee.com/ari1009).
+
 ## Credits
 
 A fan project, not connected to Atlus or Sega. All code and shapes are original.
 The font is [Anton](https://fonts.google.com/specimen/Anton), under the Open Font
-License. Dialog and tabs are built on [Radix](https://www.radix-ui.com).
+License. The dialog, tabs, form and
+a few others are built on [Radix](https://www.radix-ui.com).
 
 [MIT](LICENSE)
