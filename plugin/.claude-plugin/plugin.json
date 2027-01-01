@@ -1,6 +1,6 @@
 {
   "name": "heist-ui",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Teaches Claude Code to build loud, slanted, Persona 5 inspired pages with ready made React components.",
   "author": { "name": "Arihant Pal", "url": "https://ari1009.vercel.app" },
   "homepage": "https://heist-ui.vercel.app",

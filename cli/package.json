@@ -1,6 +1,6 @@
 {
   "name": "heist-ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Add loud, slanted React components to your project, and teach Claude Code how to use them.",
   "keywords": ["shadcn", "react", "tailwindcss", "components", "ui", "persona5", "claude-code", "skill"],
   "homepage": "https://heist-ui.vercel.app",
