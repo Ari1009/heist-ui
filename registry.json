@@ -177,6 +177,21 @@
       ]
     },
     {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "A text field, a slider and a switch, each with its label.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["Ari1009/heist-ui/theme"],
+      "files": [
+        {
+          "path": "registry/heist/form.tsx",
+          "type": "registry:ui",
+          "target": "@components/heist/form.tsx"
+        }
+      ]
+    },
+    {
       "name": "wipe",
       "type": "registry:ui",
       "title": "Wipe",
@@ -216,6 +231,7 @@
         "Ari1009/heist-ui/ransom-text",
         "Ari1009/heist-ui/chat",
         "Ari1009/heist-ui/stat-chart",
+        "Ari1009/heist-ui/form",
         "Ari1009/heist-ui/wipe",
         "Ari1009/heist-ui/skill"
       ]
