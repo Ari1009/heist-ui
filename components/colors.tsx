@@ -5,9 +5,7 @@ import { useState } from "react";
 import { Button } from "@/registry/heist/button";
 import { ColorWheel, contrast, readableOn } from "@/registry/heist/color-wheel";
 import { Copy } from "./copy";
-
-const START = { accent: "#d80d1e", ink: "#0a0a0a", paper: "#f7f4ec" };
-type Theme = typeof START;
+import { START, same, setTheme, useTheme, type Theme } from "./theme";
 
 const parts: { key: keyof Theme; name: string }[] = [
   { key: "accent", name: "Main" },
@@ -22,8 +20,6 @@ const presets: { name: string; theme: Theme }[] = [
   { name: "Pink", theme: { ...START, accent: "#d6157a" } },
 ];
 
-const same = (a: Theme, b: Theme) => parts.every(({ key }) => a[key] === b[key]);
-
 function warning({ accent, ink, paper }: Theme) {
   if (contrast(ink, paper) < 4.5)
     return "Dark and light are too close, so text will be hard to read.";
@@ -34,15 +30,8 @@ function warning({ accent, ink, paper }: Theme) {
 }
 
 export function Colors() {
-  const [theme, setTheme] = useState(START);
+  const theme = useTheme();
   const [part, setPart] = useState<keyof Theme>("accent");
-
-  const apply = (next: Theme) => {
-    setTheme(next);
-    const { style } = document.documentElement;
-    for (const { key } of parts) style.setProperty(`--heist-${key}`, next[key]);
-    style.setProperty("--heist-on-accent", readableOn(next.accent));
-  };
 
   const surprise = () => {
     const hue = Math.floor(Math.random() * 360);
@@ -54,7 +43,7 @@ export function Colors() {
         .padStart(2, "0");
     };
     setPart("accent");
-    apply({ ...START, accent: `#${channel(0)}${channel(8)}${channel(4)}` });
+    setTheme({ ...START, accent: `#${channel(0)}${channel(8)}${channel(4)}` });
   };
 
   const note = warning(theme);
@@ -91,7 +80,7 @@ export function Colors() {
         <ColorWheel
           label={`${parts.find(({ key }) => key === part)!.name} color`}
           value={theme[part]}
-          onValueChange={(hex) => apply({ ...theme, [part]: hex })}
+          onValueChange={(hex) => setTheme({ ...theme, [part]: hex })}
         />
       </div>
 
@@ -102,7 +91,7 @@ export function Colors() {
               key={name}
               type="button"
               aria-pressed={same(theme, preset)}
-              onClick={() => apply(preset)}
+              onClick={() => setTheme(preset)}
               className={`heist-focus min-h-12 min-w-20 cursor-pointer border-4 border-heist-ink px-4 font-heist text-lg uppercase transition-transform aria-pressed:border-heist-paper aria-pressed:outline-4 aria-pressed:outline-heist-ink motion-safe:hover:scale-110 ${index % 2 ? "rotate-3" : "-rotate-3"}`}
               style={{ background: preset.accent, color: readableOn(preset.accent) }}
             >
@@ -114,7 +103,7 @@ export function Colors() {
           <Button variant="ink" onClick={surprise}>
             Surprise me
           </Button>
-          <Button variant="paper" onClick={() => apply(START)} disabled={same(theme, START)}>
+          <Button variant="paper" onClick={() => setTheme(START)} disabled={same(theme, START)}>
             Reset
           </Button>
         </div>
@@ -122,7 +111,10 @@ export function Colors() {
           {note}
         </p>
         <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
-          <p className="font-semibold">Your theme. Paste it at the end of your CSS file.</p>
+          <p className="font-semibold">
+            Your theme. Paste it at the end of your CSS file. This site also remembers it in this
+            browser, until you press Reset.
+          </p>
           <Copy text={css} />
         </div>
       </div>
