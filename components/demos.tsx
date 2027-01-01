@@ -153,7 +153,7 @@ export function ChatDemo() {
   };
 
   return (
-    <div className="grid w-full max-w-lg gap-5">
+    <div className="grid w-full max-w-lg grid-cols-[minmax(0,1fr)] gap-5">
       <Chat ref={list} tabIndex={0} className="heist-focus h-88 overflow-y-auto p-3">
         {messages.map((message, index) => (
           <ChatMessage
@@ -166,7 +166,7 @@ export function ChatDemo() {
         ))}
         {typing && <ChatTyping name="Mika" />}
       </Chat>
-      <form onSubmit={send} className="flex items-center gap-5">
+      <form onSubmit={send} className="flex items-center gap-4">
         <input
           aria-label="Message"
           value={draft}
