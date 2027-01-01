@@ -14,7 +14,7 @@ export function Copy({ text }: { text: string }) {
 
   return (
     <div className="flex w-full max-w-xl items-stretch bg-heist-ink text-heist-paper outline-2 outline-heist-paper">
-      <code className="min-w-0 flex-1 px-4 py-3 font-mono text-sm leading-relaxed break-words">
+      <code className="min-w-0 flex-1 px-4 py-3 font-mono text-sm leading-relaxed break-words whitespace-pre-wrap">
         {text}
       </code>
       <button
