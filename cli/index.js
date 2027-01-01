@@ -38,8 +38,12 @@ function runner() {
 
 function shadcn(...args) {
   const [command, ...first] = runner();
+  // npx hands its own --package down to us. Left in, the npx below would use
+  // it too and never fetch shadcn.
+  const { npm_config_package: _, ...env } = process.env;
   const { status, error } = spawnSync(command, [...first, "shadcn@latest", ...args], {
     stdio: "inherit",
+    env,
     // Windows can't start npx without a shell. Everything in args is either
     // written in this file or checked against the list of components.
     shell: process.platform === "win32",

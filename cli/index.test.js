@@ -16,7 +16,7 @@ beforeEach(() => {
   cwd = mkdtempSync(join(tmpdir(), "heist-"));
   // Stands in for npx and writes down what it was asked to run.
   const npx = join(cwd, "npx");
-  writeFileSync(npx, `#!/bin/sh\necho "$@" >> "${cwd}/calls"\n`);
+  writeFileSync(npx, `#!/bin/sh\necho "$@$npm_config_package" >> "${cwd}/calls"\n`);
   chmodSync(npx, 0o755);
 });
 
@@ -24,7 +24,7 @@ const run = (...args) =>
   spawnSync(process.execPath, [cli, ...args], {
     cwd,
     encoding: "utf8",
-    env: { ...process.env, HOME: cwd, npm_config_user_agent: "", PATH: cwd + delimiter + process.env.PATH },
+    env: { ...process.env, HOME: cwd, npm_config_user_agent: "", npm_config_package: "heist-ui", PATH: cwd + delimiter + process.env.PATH },
   });
 const calls = () =>
   existsSync(join(cwd, "calls")) ? readFileSync(join(cwd, "calls"), "utf8").trim().split("\n") : [];
