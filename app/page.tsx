@@ -217,7 +217,7 @@ export default function Page() {
                     {title}
                   </h2>
                   <p className="max-w-sm text-lg leading-relaxed">{text}</p>
-                  <Copy text={`npx shadcn@latest add ${REPO}/${name}`} />
+                  <Copy text={`npx heist-ui add ${name}`} />
                 </div>
                 <div className="flex min-w-0 justify-start lg:justify-center">
                   <Demo />
@@ -245,11 +245,11 @@ export default function Page() {
             </div>
             <ol className="grid grid-cols-[minmax(0,1fr)] content-start gap-8 text-lg">
               <li className="grid grid-cols-[minmax(0,1fr)] gap-3">
-                <p className="font-semibold">1. Set up shadcn, if your project doesn&apos;t have it</p>
-                <Copy text="npx shadcn@latest init" />
+                <p className="font-semibold">1. Set up your project. This adds the skill too</p>
+                <Copy text="npx heist-ui init" />
               </li>
               <li className="grid grid-cols-[minmax(0,1fr)] gap-3">
-                <p className="font-semibold">2. Add the skill, by typing this in Claude Code</p>
+                <p className="font-semibold">2. Want it in every project? Type this in Claude Code</p>
                 <Copy text={`/plugin install heist-ui --marketplace ${REPO}`} />
               </li>
               <li className="grid gap-3">
@@ -276,7 +276,7 @@ export default function Page() {
               <p className="max-w-md text-lg leading-relaxed">
                 You can put the wheel in your own app too:
               </p>
-              <Copy text={`npx shadcn@latest add ${REPO}/color-wheel`} />
+              <Copy text="npx heist-ui add color-wheel" />
             </div>
             <Colors />
           </div>

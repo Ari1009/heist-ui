@@ -41,7 +41,7 @@ export function Hero() {
           Heist UI
         </RansomText>
         <p className="max-w-md text-lg leading-relaxed font-semibold lg:max-w-sm xl:max-w-md">
-          Loud, slanted components for React. Install them with shadcn, or let Claude Code do it
+          Loud, slanted components for React. Add them with one command, or let Claude Code do it
           with the skill that comes along.
         </p>
       </div>
@@ -58,7 +58,7 @@ export function Hero() {
           onSelect={go}
           className="text-[clamp(2rem,10.5vw,3.5rem)] lg:text-[4vw] xl:text-[clamp(3rem,4.4vw,5.5rem)]"
         />
-        <Copy text="npx shadcn@latest add Ari1009/heist-ui/all" />
+        <Copy text="npx heist-ui init" />
       </div>
     </header>
   );
