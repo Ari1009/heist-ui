@@ -5,20 +5,33 @@ import type { ComponentType } from "react";
 import { Colors } from "@/components/colors";
 import { Copy } from "@/components/copy";
 import {
+  AccordionDemo,
+  BadgeDemo,
   ButtonDemo,
+  CardDemo,
   ChatDemo,
   DialogDemo,
   FormDemo,
+  ProgressDemo,
   RansomTextDemo,
+  SelectDemo,
   SlantMenuDemo,
   StatChartDemo,
   TabsDemo,
+  ToastDemo,
   WipeDemo,
 } from "@/components/demos";
 import { Hero } from "@/components/hero";
 import { cn } from "@/lib/utils";
 
 const REPO = "Ari1009/heist-ui";
+
+const links = [
+  ["GitHub", `https://github.com/${REPO}`],
+  ["Made by Arihant", "https://ari1009.vercel.app"],
+  ["Sponsor me", "https://github.com/sponsors/Ari1009"],
+  ["Buy me a coffee", "https://buymeacoffee.com/ari1009"],
+];
 
 const pieces: { name: string; title: string; text: string; tone: Tone; Demo: ComponentType }[] = [
   {
@@ -43,10 +56,17 @@ const pieces: { name: string; title: string; text: string; tone: Tone; Demo: Com
     Demo: RansomTextDemo,
   },
   {
+    name: "card",
+    title: "Card",
+    text: "A cut out panel. The box is crooked, the text stays straight.",
+    tone: "paper",
+    Demo: CardDemo,
+  },
+  {
     name: "dialog",
     title: "Dialog",
     text: "For the moments that need a yes or a no.",
-    tone: "paper",
+    tone: "ink",
     Demo: DialogDemo,
   },
   {
@@ -64,6 +84,27 @@ const pieces: { name: string; title: string; text: string; tone: Tone; Demo: Com
     Demo: StatChartDemo,
   },
   {
+    name: "form",
+    title: "Form",
+    text: "A text field, a slider and a switch. Each comes with its label.",
+    tone: "paper",
+    Demo: FormDemo,
+  },
+  {
+    name: "select",
+    title: "Select",
+    text: "A list to pick one thing from.",
+    tone: "accent",
+    Demo: SelectDemo,
+  },
+  {
+    name: "progress",
+    title: "Progress",
+    text: "A health bar, or an upload, if you want to be boring.",
+    tone: "ink",
+    Demo: ProgressDemo,
+  },
+  {
     name: "tabs",
     title: "Tabs",
     text: "Switch between a few views in the same spot.",
@@ -71,11 +112,25 @@ const pieces: { name: string; title: string; text: string; tone: Tone; Demo: Com
     Demo: TabsDemo,
   },
   {
-    name: "form",
-    title: "Form",
-    text: "A text field, a slider and a switch. Each comes with its label.",
+    name: "toast",
+    title: "Toast",
+    text: "A short message that slides in and leaves by itself.",
+    tone: "accent",
+    Demo: ToastDemo,
+  },
+  {
+    name: "accordion",
+    title: "Accordion",
+    text: "Questions that open to show the answer.",
     tone: "ink",
-    Demo: FormDemo,
+    Demo: AccordionDemo,
+  },
+  {
+    name: "badge",
+    title: "Badge",
+    text: "A small label for a status or a count.",
+    tone: "paper",
+    Demo: BadgeDemo,
   },
   {
     name: "wipe",
@@ -115,14 +170,45 @@ function Section({
   );
 }
 
+function Code({ name }: { name: string }) {
+  return (
+    <details className="group mx-auto mt-12 max-w-6xl">
+      <summary className="heist-focus w-fit cursor-pointer font-semibold underline decoration-2 underline-offset-4">
+        <span className="group-open:hidden">Show the code</span>
+        <span className="hidden group-open:inline">Hide the code</span>
+      </summary>
+      <pre
+        tabIndex={0}
+        className="heist-focus mt-5 max-h-[30rem] overflow-auto border-2 border-heist-paper bg-heist-ink p-5 font-mono text-[13px] leading-relaxed text-heist-paper"
+      >
+        <code>{readFileSync(join(process.cwd(), "registry/heist", `${name}.tsx`), "utf8")}</code>
+      </pre>
+    </details>
+  );
+}
+
 export default function Page() {
   return (
     <>
       <Hero />
       <main>
         <div id="components" tabIndex={-1} className="outline-none">
+          <Section tone="ink" flip aria-label="All components">
+            <ul className="mx-auto flex max-w-6xl flex-wrap gap-x-7 gap-y-3 font-heist text-3xl uppercase sm:text-4xl">
+              {[...pieces, { name: "colors", title: "Color wheel" }].map(({ name, title }, index) => (
+                <li key={name} className={index % 2 ? "rotate-2" : "-rotate-2"}>
+                  <a
+                    href={`#${name}`}
+                    className="heist-focus inline-block px-2 py-1 hover:bg-heist-accent hover:text-heist-on-accent"
+                  >
+                    {title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Section>
           {pieces.map(({ name, title, text, tone, Demo }, index) => (
-            <Section key={name} id={name} tone={tone} flip={index % 2 === 0} aria-labelledby={`${name}-title`}>
+            <Section key={name} id={name} tone={tone} flip={index % 2 === 1} aria-labelledby={`${name}-title`}>
               <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20">
                 <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] justify-items-start gap-5">
                   <h2
@@ -138,25 +224,12 @@ export default function Page() {
                   <Demo />
                 </div>
               </div>
-              <details className="group mx-auto mt-12 max-w-6xl">
-                <summary className="heist-focus w-fit cursor-pointer font-semibold underline decoration-2 underline-offset-4">
-                  <span className="group-open:hidden">Show the code</span>
-                  <span className="hidden group-open:inline">Hide the code</span>
-                </summary>
-                <pre
-                  tabIndex={0}
-                  className="heist-focus mt-5 max-h-[30rem] overflow-auto border-2 border-heist-paper bg-heist-ink p-5 font-mono text-[13px] leading-relaxed text-heist-paper"
-                >
-                  <code>
-                    {readFileSync(join(process.cwd(), "registry/heist", `${name}.tsx`), "utf8")}
-                  </code>
-                </pre>
-              </details>
+              <Code name={name} />
             </Section>
           ))}
         </div>
 
-        <Section id="claude" tabIndex={-1} tone="ink" aria-labelledby="claude-title">
+        <Section id="claude" tabIndex={-1} tone="ink" flip aria-labelledby="claude-title">
           <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-2 lg:gap-20">
             <div className="grid content-start gap-6">
               <h2
@@ -188,21 +261,27 @@ export default function Page() {
           </div>
         </Section>
 
-        <Section id="colors" tabIndex={-1} tone="paper" flip aria-labelledby="colors-title">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
-            <div className="grid gap-5">
+        <Section id="colors" tabIndex={-1} tone="paper" aria-labelledby="colors-title">
+          <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20">
+            <div className="grid grid-cols-[minmax(0,1fr)] content-start justify-items-start gap-5">
               <h2
                 id="colors-title"
                 className="rotate-2 font-heist text-6xl leading-none uppercase sm:text-7xl"
               >
-                Not just red
+                Any color you want
               </h2>
               <p className="max-w-md text-lg leading-relaxed">
-                Change two lines of CSS and everything follows. Pick one and scroll back up.
+                Turn the wheel or type a color code, and the whole page follows. Text on the main
+                color turns black or white by itself, so you can always read it.
               </p>
+              <p className="max-w-md text-lg leading-relaxed">
+                You can put the wheel in your own app too:
+              </p>
+              <Copy text={`npx shadcn@latest add ${REPO}/color-wheel`} />
             </div>
             <Colors />
           </div>
+          <Code name="color-wheel" />
         </Section>
       </main>
 
@@ -212,14 +291,15 @@ export default function Page() {
             Inspired by the menus in Persona 5. A fan project with its own code and shapes, not
             connected to Atlus or Sega.
           </p>
-          <p className="flex gap-6 font-semibold">
-            <a className="heist-focus underline underline-offset-4" href={`https://github.com/${REPO}`}>
-              GitHub
-            </a>
-            <a className="heist-focus underline underline-offset-4" href="https://ari1009.vercel.app">
-              Made by Arihant
-            </a>
-          </p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-3 font-semibold">
+            {links.map(([label, href]) => (
+              <li key={href}>
+                <a className="heist-focus underline underline-offset-4" href={href}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </footer>
     </>

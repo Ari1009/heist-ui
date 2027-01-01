@@ -2,7 +2,15 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/registry/heist/accordion";
+import { Badge } from "@/registry/heist/badge";
 import { Button } from "@/registry/heist/button";
+import { Card, CardTitle } from "@/registry/heist/card";
 import { Chat, ChatMessage, ChatTyping } from "@/registry/heist/chat";
 import {
   Dialog,
@@ -14,10 +22,13 @@ import {
   DialogTrigger,
 } from "@/registry/heist/dialog";
 import { Input, Slider, Switch } from "@/registry/heist/form";
+import { Progress } from "@/registry/heist/progress";
 import { RansomText } from "@/registry/heist/ransom-text";
+import { Select } from "@/registry/heist/select";
 import { SlantMenu } from "@/registry/heist/slant-menu";
 import { StatChart } from "@/registry/heist/stat-chart";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/heist/tabs";
+import { useToast } from "@/registry/heist/toast";
 import { useWipe } from "@/registry/heist/wipe";
 
 export function ButtonDemo() {
@@ -55,7 +66,7 @@ export function DialogDemo() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button size="lg" variant="ink">
+        <Button size="lg">
           Open the vault
         </Button>
       </DialogTrigger>
@@ -229,6 +240,98 @@ export function FormDemo() {
       />
       <Slider label="Volume" defaultValue={70} />
       <Switch label="Lights off" hint="Harder to see, easier to trip." defaultChecked />
+    </div>
+  );
+}
+
+export function CardDemo() {
+  return (
+    <div className="grid w-full max-w-xl grid-cols-[minmax(0,1fr)] gap-9 sm:grid-cols-2">
+      <Card tone="accent">
+        <CardTitle>The museum</CardTitle>
+        <p>Two guards, one camera, and a very old painting.</p>
+      </Card>
+      <Card tone="ink" className="sm:mt-10">
+        <CardTitle>The bank</CardTitle>
+        <p>Nobody has done it before. Bring a good plan.</p>
+      </Card>
+    </div>
+  );
+}
+
+export function SelectDemo() {
+  return (
+    <Select
+      className="w-full max-w-sm"
+      label="Getaway car"
+      options={[
+        { value: "van", label: "Bakery van" },
+        { value: "bike", label: "Two bikes" },
+        { value: "boat", label: "Small boat" },
+        { value: "jet", label: "Private jet", disabled: true },
+      ]}
+    />
+  );
+}
+
+export function ProgressDemo() {
+  const [health, setHealth] = useState(64);
+  return (
+    <div className="grid w-full max-w-md grid-cols-[minmax(0,1fr)] gap-8">
+      <Progress label="Health" value={health} valueText={`${health} HP`} />
+      <div className="flex flex-wrap gap-6">
+        <Button onClick={() => setHealth((now) => Math.max(now - 18, 0))}>Get hit</Button>
+        <Button variant="paper" onClick={() => setHealth((now) => Math.min(now + 25, 100))}>
+          Eat curry
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+export function ToastDemo() {
+  const toast = useToast();
+  return (
+    <Button
+      size="lg"
+      variant="ink"
+      onClick={() =>
+        toast({ title: "You got the key", description: "It opens something. Probably." })
+      }
+    >
+      Pick it up
+    </Button>
+  );
+}
+
+export function AccordionDemo() {
+  return (
+    <Accordion type="single" collapsible defaultValue="free" className="max-w-lg">
+      <AccordionItem value="free">
+        <AccordionTrigger>Is it free?</AccordionTrigger>
+        <AccordionContent>Yes. Use it in anything, paid work too.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="change">
+        <AccordionTrigger>Can I change it?</AccordionTrigger>
+        <AccordionContent>
+          The code lands in your project, so you can change every line.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="next">
+        <AccordionTrigger>Do I need Next.js?</AccordionTrigger>
+        <AccordionContent>No. It also works with Vite. You do need Tailwind 4.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+
+export function BadgeDemo() {
+  return (
+    <div className="flex flex-wrap items-center gap-5">
+      <Badge>New</Badge>
+      <Badge tone="ink">Level 42</Badge>
+      <Badge className="-rotate-6 text-2xl">Wanted</Badge>
+      <Badge tone="ink">3 left</Badge>
     </div>
   );
 }

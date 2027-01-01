@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 
+import { ToastProvider } from "@/registry/heist/toast";
 import { WipeProvider } from "@/registry/heist/wipe";
 import "./globals.css";
 
@@ -21,7 +22,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={archivo.variable}>
       <body className="overflow-x-clip font-sans antialiased">
-        <WipeProvider>{children}</WipeProvider>
+        <WipeProvider>
+          <ToastProvider>{children}</ToastProvider>
+        </WipeProvider>
       </body>
     </html>
   );
