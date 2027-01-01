@@ -9,14 +9,16 @@ import "./globals.css";
 
 const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"] });
 
+const title = "Heist UI: Persona 5 style React components";
 const description =
-  "Loud, slanted React components you can install with shadcn. Comes with a skill that teaches Claude Code the style.";
+  "Free React and Tailwind components inspired by the menus in Persona 5. Loud, slanted, and easy to edit. Install them with one command, or let Claude Code use them.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://heist-ui.vercel.app"),
-  title: "Heist UI",
+  title,
   description,
-  openGraph: { title: "Heist UI", description, type: "website", url: "/" },
+  alternates: { canonical: "./" },
+  openGraph: { title, description, type: "website", url: "/" },
   twitter: { card: "summary_large_image" },
 };
 
