@@ -26,10 +26,10 @@ the project, so read and edit it there.
 
 | Import from `@/components/heist/…` | Use it for |
 | --- | --- |
-| `button`: `Button` | Actions. `variant`: `accent`, `ink`, `paper`. `size`: `sm`, `md`, `lg`. `asChild` for links |
+| `button`: `Button` | Actions. `variant`: `accent`, `ink`, `paper`. Pick one that differs from the background. `size`: `sm`, `md`, `lg`. `asChild` for links |
 | `slant-menu`: `SlantMenu` | The main menu, 3 to 7 short labels. `items`, `value`, `onSelect` |
 | `dialog`: `Dialog`, `DialogTrigger`, `DialogContent`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `DialogClose` | Confirming something or a short form. Always include `DialogTitle` |
-| `tabs`: `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` | Switching views in one place. On a dark background add `border-heist-paper` to `TabsList` |
+| `tabs`: `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` | Switching views in one place. |
 | `ransom-text`: `RansomText` | One heading per page, 1 to 3 words. Takes a plain string. Change `seed` until the mix looks good |
 | `chat`: `Chat`, `ChatMessage`, `ChatTyping` | Conversations. `from="me"` puts a message on the right |
 | `stat-chart`: `StatChart` | Comparing 3 to 8 numbers on the same scale. `stats`, `title`, `max` |

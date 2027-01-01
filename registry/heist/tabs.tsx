@@ -12,7 +12,7 @@ export function TabsList({ className, ...props }: ComponentProps<typeof TabsPrim
     <TabsPrimitive.List
       data-slot="heist-tabs-list"
       className={cn(
-        "flex flex-wrap items-end gap-x-2 gap-y-3 border-b-4 border-heist-ink px-3",
+        "flex flex-wrap items-end gap-x-2 gap-y-3 border-b-4 border-current px-3",
         className,
       )}
       {...props}
