@@ -18,7 +18,7 @@ the project, so read and edit it there.
    ```
 
    Names: `button`, `slant-menu`, `dialog`, `tabs`, `ransom-text`, `chat`,
-   `stat-chart`, `wipe`. Use `all` for everything.
+   `stat-chart`, `form`, `wipe`. Use `all` for everything.
 3. The project needs Tailwind 4 and a `components.json`. If that file is
    missing, run `npx shadcn@latest init` first.
 
@@ -26,11 +26,12 @@ the project, so read and edit it there.
 
 | Import from `@/components/heist/…` | Use it for |
 | --- | --- |
-| `button`: `Button` | Actions. `variant`: `accent`, `ink`, `paper`. Pick one that differs from the background. `size`: `sm`, `md`, `lg`. `asChild` for links |
+| `button`: `Button` | Actions. `variant`: `accent`, `ink`, `paper`. Pick one that differs from the background. If the shadow blends in, change it with `className="after:bg-heist-paper"`. `size`: `sm`, `md`, `lg`. `asChild` for links |
 | `slant-menu`: `SlantMenu` | The main menu, 3 to 7 short labels. `items`, `value`, `onSelect` |
 | `dialog`: `Dialog`, `DialogTrigger`, `DialogContent`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `DialogClose` | Confirming something or a short form. Always include `DialogTitle` |
 | `tabs`: `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` | Switching views in one place. |
-| `ransom-text`: `RansomText` | One heading per page, 1 to 3 words. Takes a plain string. Change `seed` until the mix looks good |
+| `ransom-text`: `RansomText` | One heading per page, 1 to 3 words. Takes a plain string. Set `as="h1"` for the page title, since it is an `h2` by default. `animate` drops the letters in. Change `seed` until the mix looks good |
+| `form`: `Input`, `Slider`, `Switch` | Settings and forms. Each takes a `label`. `Input` also takes `hint` and `error` |
 | `chat`: `Chat`, `ChatMessage`, `ChatTyping` | Conversations. `from="me"` puts a message on the right |
 | `stat-chart`: `StatChart` | Comparing 3 to 8 numbers on the same scale. `stats`, `title`, `max` |
 | `wipe`: `WipeProvider`, `useWipe` | Big page changes: `wipe(() => router.push("/stats"))`. Not for small updates |
@@ -65,18 +66,31 @@ Use these Tailwind names, not fixed colors: `heist-accent`, `heist-on-accent`
 7. **Keep movement short and sharp**, 100 to 300 ms. Put it behind
    `motion-safe:`.
 
-Make a slanted area like this:
+Make a slanted area like this. The shape is a separate element behind the
+content, because `clip-path` would cut off focus rings and menus too:
 
 ```tsx
-<section className="bg-heist-ink py-24 text-heist-paper [clip-path:polygon(0_0,100%_4rem,100%_100%,0_calc(100%-4rem))]">
+<section className="relative isolate -mt-16 px-6 pt-32 pb-32 text-heist-paper">
+  <div
+    aria-hidden="true"
+    className="absolute inset-0 -z-10 bg-heist-ink [clip-path:polygon(0_0,100%_4rem,100%_100%,0_100%)]"
+  />
+  …
+</section>
 ```
 
-`clip-path` also cuts off focus rings and menus. Put it on a background element
-or on `::before`, not on the clickable thing itself.
+Cut only the top edge, and pull the section up (`-mt-16`) by at least the height
+of the cut (`4rem`). Otherwise the page background shows through the gap.
+
+For something that can't be undone, such as deleting an account, ask in a
+`Dialog`. Use `accent` for the button that does it and `ink` for the one that
+goes back.
 
 ## Check before you finish
 
-- Body text is a normal font, at least 16px, and not tilted.
+- Body text is a normal font, at least 16px, and not tilted. If it shows up as
+  Times, the project's `--font-sans` is broken. In a new Next.js app, check that
+  it points at the font set in `layout.tsx`.
 - Nothing scrolls sideways at 375px wide. Tilted and shifted things often do, so
   put `overflow-x-clip` on the section.
 - You can reach and see every control with the Tab key.
