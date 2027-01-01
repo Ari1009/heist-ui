@@ -18,14 +18,14 @@ nothing in the table below fits, and then follow the same theme.
 2. Install what is missing. Each one brings the theme with it:
 
    ```bash
-   npx shadcn@latest add Ari1009/heist-ui/button
+   npx heist-ui add button card --yes
    ```
 
    Names: `button`, `slant-menu`, `dialog`, `tabs`, `ransom-text`, `chat`,
    `stat-chart`, `form`, `select`, `color-wheel`, `card`, `badge`, `progress`,
    `accordion`, `toast`, `wipe`. Use `all` for everything.
 3. The project needs Tailwind 4 and a `components.json`. If that file is
-   missing, run `npx shadcn@latest init` first.
+   missing, run `npx heist-ui init --yes` first.
 
 ## Components
 
