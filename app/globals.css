@@ -19,6 +19,6 @@ body {
   *,
   ::before,
   ::after {
-    transition-duration: 1ms !important;
+    transition-duration: 0s !important;
   }
 }
